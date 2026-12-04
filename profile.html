@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User Account Dashboard for Vertex Laptops.">
+    <title>My Profile | Vertex Laptops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="firebase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="index.html" class="brand" aria-label="Vertex Laptops home">
+                <span class="brand-mark">V</span>
+                <span>
+                    <strong>Vertex</strong>
+                    <small>Laptops</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalog.html">Catalog</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="contact.html">Contact</a>
+                <a class="btn btn-small btn-dark" href="catalog.html">Shop Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="section container" id="profile-page-container">
+        <div class="section-heading">
+            <p class="eyebrow">User Dashboard</p>
+            <h2>My Account Overview</h2>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Side Profile Card -->
+            <div class="profile-card">
+                <div class="profile-avatar-large" id="profile-avatar-badge">U</div>
+                <h2 id="profile-user-name">User Name</h2>
+                <p id="profile-user-email">user@example.com</p>
+                <span class="btn btn-small btn-dark" id="profile-user-joined" style="pointer-events: none; margin-bottom: 20px; display: inline-block;">
+                    Member
+                </span>
+                
+                <div style="margin-top: 20px;">
+                    <button type="button" class="btn btn-outline" id="profile-logout-btn" style="width: 100%; border-color: #d9534f; color: #d9534f;">
+                        🚪 Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Settings Form Card -->
+            <div class="profile-details-card">
+                <h3>Account Details & Settings</h3>
+                <form id="profile-edit-form" class="auth-form" style="margin-bottom: 30px;">
+                    <div class="form-group">
+                        <label for="edit-name">Full Name</label>
+                        <div class="input-container">
+                            <input type="text" id="edit-name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-email">Email Address</label>
+                        <div class="input-container">
+                            <input type="email" id="edit-email" disabled style="background-color: #f5f5f5; cursor: not-allowed;" title="Email cannot be changed directly">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-password">New Password (leave blank to keep current)</label>
+                        <div class="input-container">
+                            <input type="password" id="edit-password" placeholder="Enter new password">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn btn-primary">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+
+                <h3 style="margin-top: 35px;">My Purchase History & Orders</h3>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Laptop Model</th>
+                                <th>Price</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profile-orders-tbody">
+                            <!-- Populated dynamically by auth.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand footer-brand">
+                    <span class="brand-mark">V</span>
+                    <span>
+                        <strong>Vertex</strong>
+                        <small>Laptops</small>
+                    </span>
+                </a>
+                <p>High-performance laptops delivered with expert advice and reliable support.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Products</h3>
+                <ul>
+                    <li>Gaming Laptops</li>
+                    <li>Ultrabooks</li>
+                    <li>Workstations</li>
+                    <li>Business Notebooks</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>rahulchougule.com</li>
+                    <li>+91 9322513396</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vertex Laptops. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

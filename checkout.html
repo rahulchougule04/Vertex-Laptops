@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout and Purchase Laptop - Vertex Laptops.">
+    <title>Express Checkout | Vertex Laptops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="firebase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="index.html" class="brand" aria-label="Vertex Laptops home">
+                <span class="brand-mark">V</span>
+                <span>
+                    <strong>Vertex</strong>
+                    <small>Laptops</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalog.html">Catalog</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="contact.html">Contact</a>
+                <a class="btn btn-small btn-dark" href="catalog.html">Shop Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="section container" id="checkout-page-container">
+        <!-- SUCCESS RECEIPT VIEW (Shown after order placement) -->
+        <div id="checkout-success-view" class="checkout-success-card" style="display: none;">
+            <div class="success-icon-circle">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="success-subtitle">Thank you for your purchase from Vertex Laptops.</p>
+
+            <div class="order-receipt-box">
+                <div class="receipt-row">
+                    <span>Order Number:</span>
+                    <strong id="receipt-order-id">#ORD-9999</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Item Purchased:</span>
+                    <strong id="receipt-product-name">Laptop Model</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Total Amount Paid:</span>
+                    <strong id="receipt-total-price">₹0</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Shipping Address:</span>
+                    <span id="receipt-address">123 Street Address</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Estimated Delivery:</span>
+                    <strong>3 - 5 Business Days</strong>
+                </div>
+            </div>
+
+            <div class="receipt-actions">
+                <a href="profile.html" class="btn btn-primary">
+                    👤 View Order in My Dashboard
+                </a>
+                <a href="catalog.html" class="btn btn-outline" style="color: #1d1d1b; border-color: #1d1d1b;">
+                    💻 Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- MAIN CHECKOUT VIEW -->
+        <div id="checkout-main-view">
+            <div class="section-heading">
+                <p class="eyebrow">Secure Checkout</p>
+                <h2>Complete Your Purchase</h2>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- LEFT COLUMN: CUSTOMER & PAYMENT FORM -->
+                <div class="checkout-form-column">
+                    <form id="checkout-order-form" class="auth-form">
+                        <!-- Step 1: Customer Details -->
+                        <div class="checkout-card">
+                            <h3>1. Customer Information</h3>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label for="chk-name">Full Name</label>
+                                <div class="input-container">
+                                    <input type="text" id="chk-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="chk-email">Email Address</label>
+                                <div class="input-container">
+                                    <input type="email" id="chk-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="chk-phone">Phone Number</label>
+                                <div class="input-container">
+                                    <input type="tel" id="chk-phone" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Shipping Address -->
+                        <div class="checkout-card">
+                            <h3>2. Shipping Address</h3>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label for="chk-address">Street Address</label>
+                                <div class="input-container">
+                                    <input type="text" id="chk-address" placeholder="123 Tech Park Blvd, Suite 400" required>
+                                </div>
+                            </div>
+
+                            <div class="checkout-two-cols">
+                                <div class="form-group">
+                                    <label for="chk-city">City</label>
+                                    <div class="input-container">
+                                        <input type="text" id="chk-city" placeholder="San Francisco" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="chk-zip">Postal / Zip Code</label>
+                                    <div class="input-container">
+                                        <input type="text" id="chk-zip" placeholder="94107" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Payment Method -->
+                        <div class="checkout-card">
+                            <h3>3. Payment Method</h3>
+                            <div class="payment-methods-grid" style="margin-top: 15px;">
+                                <label class="payment-method-card active">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <span class="pay-icon">💳</span>
+                                    <span>Credit / Debit Card</span>
+                                </label>
+
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment" value="paypal">
+                                    <span class="pay-icon">🅿️</span>
+                                    <span>PayPal</span>
+                                </label>
+
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment" value="cod">
+                                    <span class="pay-icon">💵</span>
+                                    <span>Cash on Delivery</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 10px;">
+                            🔒 Place Order Now
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT COLUMN: PRODUCT SUMMARY -->
+                <div class="checkout-summary-column">
+                    <div class="checkout-card summary-sticky-card">
+                        <h3>Order Summary</h3>
+                        
+                        <div id="checkout-product-details" class="checkout-prod-preview">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" alt="Laptop" id="chk-prod-img" class="summary-prod-img">
+                            <div>
+                                <h4 id="chk-prod-name">Vertex ProBook X1</h4>
+                                <span class="category-tag" id="chk-prod-cat">Ultrabooks</span>
+                                <p id="chk-prod-specs" class="summary-specs">Intel i7 13th Gen, 16GB RAM, 512GB SSD</p>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code Section -->
+                        <div class="promo-code-box">
+                            <label for="chk-promo-input">Have a Promo Code?</label>
+                            <div style="display: flex; gap: 8px; margin-top: 6px;">
+                                <input type="text" id="chk-promo-input" placeholder="e.g. VERTEX10">
+                                <button type="button" id="chk-apply-promo-btn" class="btn btn-small btn-dark">Apply</button>
+                            </div>
+                            <small id="promo-msg" style="display: block; margin-top: 4px; font-weight: 600;"></small>
+                        </div>
+
+                        <!-- Pricing Breakdown -->
+                        <div class="price-breakdown-box">
+                            <div class="price-row">
+                                <span>Subtotal</span>
+                                <span id="chk-subtotal-price">₹89,990</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Discount</span>
+                                <span id="chk-discount-price" style="color: #27ae60;">-₹0</span>
+                            </div>
+                            <div class="price-row">
+                                <span>Express Shipping</span>
+                                <span style="color: #27ae60;">FREE</span>
+                            </div>
+                            <hr class="dropdown-divider">
+                            <div class="price-row total-row">
+                                <strong>Total Price</strong>
+                                <strong id="chk-final-price" style="font-size: 22px; color: #1d1d1b;">₹89,990</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand footer-brand">
+                    <span class="brand-mark">V</span>
+                    <span>
+                        <strong>Vertex</strong>
+                        <small>Laptops</small>
+                    </span>
+                </a>
+                <p>High-performance laptops delivered with expert advice and reliable support.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Products</h3>
+                <ul>
+                    <li>Gaming Laptops</li>
+                    <li>Ultrabooks</li>
+                    <li>Workstations</li>
+                    <li>Business Notebooks</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>rahulchougule.com</li>
+                    <li>rahulchougule407@gmail.com</li>
+                    <li>+91 9322513396</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vertex Laptops. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

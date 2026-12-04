@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vertex Laptops Administrator Dashboard.">
+    <title>Admin Dashboard | Vertex Laptops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="firebase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="index.html" class="brand" aria-label="Vertex Laptops home">
+                <span class="brand-mark">V</span>
+                <span>
+                    <strong>Vertex</strong>
+                    <small>Laptops</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalog.html">Catalog</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="contact.html">Contact</a>
+                <a class="btn btn-small btn-dark" href="catalog.html">Shop Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="section container" id="admin-page-container">
+        <div class="admin-header-banner">
+            <div>
+                <span class="eyebrow" style="color: #888;">Administrator Control Panel</span>
+                <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 38px; margin-top: 4px;">System Management</h1>
+            </div>
+            <a href="profile.html" class="btn btn-small btn-dark">
+                👤 My Account Profile
+            </a>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="admin-kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-icon">👥</span>
+                <div>
+                    <span class="kpi-title">Registered Users</span>
+                    <strong class="kpi-value" id="kpi-total-users">0</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">📦</span>
+                <div>
+                    <span class="kpi-title">Booked Orders</span>
+                    <strong class="kpi-value" id="kpi-total-orders">0</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">💻</span>
+                <div>
+                    <span class="kpi-title">Catalog Products</span>
+                    <strong class="kpi-value" id="kpi-total-products">0</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-icon">👑</span>
+                <div>
+                    <span class="kpi-title">Admin Accounts</span>
+                    <strong class="kpi-value" id="kpi-total-admins">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs-nav">
+            <button type="button" class="admin-tab-btn active" data-admintab="users">👥 User Accounts</button>
+            <button type="button" class="admin-tab-btn" data-admintab="orders">📦 Booked Orders</button>
+            <button type="button" class="admin-tab-btn" data-admintab="products">💻 Product Catalog</button>
+            <button type="button" class="admin-tab-btn" data-admintab="add-product">➕ Add New Product</button>
+            <button type="button" class="admin-tab-btn" data-admintab="add-user">➕ Create User</button>
+        </div>
+
+        <!-- TAB: BOOKED ORDERS -->
+        <section id="admin-tab-orders" class="admin-tab-content" style="display: none;">
+            <div class="admin-table-card">
+                <div class="admin-card-header">
+                    <h3>Customer Booked Orders</h3>
+                    <p>View all customer laptop purchases, shipping addresses, payment details, and update order statuses.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Details</th>
+                                <th>Laptop Model</th>
+                                <th>Amount Paid (₹)</th>
+                                <th>Shipping Address</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody">
+                            <!-- Dynamic Order Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: USER MANAGEMENT -->
+        <section id="admin-tab-users" class="admin-tab-content" style="display: block;">
+            <div class="admin-table-card">
+                <div class="admin-card-header">
+                    <h3>User Accounts Database</h3>
+                    <p>Manage registered user credentials, view member details, and assign administrator roles.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User Name</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Joined Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody">
+                            <!-- Dynamic User Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PRODUCT CATALOG -->
+        <section id="admin-tab-products" class="admin-tab-content" style="display: none;">
+            <div class="admin-table-card">
+                <div class="admin-card-header">
+                    <h3>Product Inventory Catalog</h3>
+                    <p>Manage store laptops, view specs and pricing, or delete items.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Product Details</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody">
+                            <!-- Dynamic Product Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ADD NEW PRODUCT FORM -->
+        <section id="admin-tab-add-product" class="admin-tab-content" style="display: none;">
+            <div class="admin-form-card">
+                <h3>Add New Laptop to Store Catalog</h3>
+                <form id="admin-add-product-form" class="auth-form" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label for="prod-name">Laptop Name & Model</label>
+                        <div class="input-container">
+                            <input type="text" id="prod-name" placeholder="e.g. Vertex Stealth 15" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-category">Category</label>
+                        <select id="prod-category" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font: inherit;">
+                            <option value="Gaming">Gaming</option>
+                            <option value="Ultrabooks">Ultrabooks</option>
+                            <option value="Business">Business</option>
+                            <option value="Workstations">Workstations</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-price">Price (₹)</label>
+                        <div class="input-container">
+                            <input type="text" id="prod-price" placeholder="e.g. ₹89,990" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-specs">Key Specifications</label>
+                        <div class="input-container">
+                            <input type="text" id="prod-specs" placeholder="e.g. Intel i7, 16GB RAM, 512GB SSD" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-image">Image URL (Optional)</label>
+                        <div class="input-container">
+                            <input type="url" id="prod-image" placeholder="https://images.unsplash.com/...">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                        Add Product to Catalog
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 4: ADD NEW USER FORM -->
+        <section id="admin-tab-add-user" class="admin-tab-content" style="display: none;">
+            <div class="admin-form-card">
+                <h3>Create New System User</h3>
+                <form id="admin-add-user-form" class="auth-form" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label for="new-usr-name">Full Name</label>
+                        <div class="input-container">
+                            <input type="text" id="new-usr-name" placeholder="e.g. Sarah Connor" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-usr-email">Email Address</label>
+                        <div class="input-container">
+                            <input type="email" id="new-usr-email" placeholder="sarah@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-usr-password">Password</label>
+                        <div class="input-container">
+                            <input type="password" id="new-usr-password" placeholder="At least 6 characters" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-usr-role">System Role</label>
+                        <select id="new-usr-role" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font: inherit;">
+                            <option value="user">Standard User</option>
+                            <option value="admin">System Administrator</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                        Create User Account
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand footer-brand">
+                    <span class="brand-mark">V</span>
+                    <span>
+                        <strong>Vertex</strong>
+                        <small>Laptops</small>
+                    </span>
+                </a>
+                <p>High-performance laptops delivered with expert advice and reliable support.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Products</h3>
+                <ul>
+                    <li>Gaming Laptops</li>
+                    <li>Ultrabooks</li>
+                    <li>Workstations</li>
+                    <li>Business Notebooks</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>rahulchougule.com</li>
+                    <li>rahulchougule407@gmail.com</li>
+                    <li>+91 9322513396</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vertex Laptops. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

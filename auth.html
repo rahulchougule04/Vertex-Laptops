@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create an account with Vertex Laptops.">
+    <title>Account Access | Vertex Laptops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="firebase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="index.html" class="brand" aria-label="Vertex Laptops home">
+                <span class="brand-mark">V</span>
+                <span>
+                    <strong>Vertex</strong>
+                    <small>Laptops</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="catalog.html">Catalog</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="contact.html">Contact</a>
+                <a class="btn btn-small btn-dark" href="catalog.html">Shop Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-wrapper" id="auth-page-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 id="auth-form-title">Welcome Back</h1>
+                <p id="auth-form-subtitle">Sign in to access your Vertex account</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" data-tab="login">Sign In</button>
+                <button type="button" class="auth-tab-btn" data-tab="signup">Create Account</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-container">
+                        <input type="email" id="login-email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-container">
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle-btn" data-target="login-password" title="Toggle Password Visibility">🔒</button>
+                    </div>
+                </div>
+
+                <div class="form-extra">
+                    <label class="remember-label">
+                        <input type="checkbox" id="login-remember" checked>
+                        Remember me
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Sign In
+                </button>
+
+                <div class="demo-login-box">
+                    <button type="button" id="admin-login-btn" class="demo-btn" style="background: #1d1d1b; color: #fff; border-color: #1d1d1b;">
+                        👑 Quick Admin Login
+                    </button>
+                </div>
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form id="signup-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-container">
+                        <input type="text" id="signup-name" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-container">
+                        <input type="email" id="signup-email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-container">
+                        <input type="password" id="signup-password" placeholder="At least 6 characters" required>
+                        <button type="button" class="password-toggle-btn" data-target="signup-password" title="Toggle Password Visibility">🔒</button>
+                    </div>
+                    <div class="strength-meter-wrapper">
+                        <div class="strength-meter">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <span class="strength-text" id="strength-text"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <div class="input-container">
+                        <input type="password" id="signup-confirm-password" placeholder="Repeat your password" required>
+                        <button type="button" class="password-toggle-btn" data-target="signup-confirm-password" title="Toggle Password Visibility">🔒</button>
+                    </div>
+                </div>
+
+                <div class="form-extra">
+                    <label class="remember-label">
+                        <input type="checkbox" id="signup-terms" required>
+                        I agree to the Terms & Conditions
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="brand footer-brand">
+                    <span class="brand-mark">V</span>
+                    <span>
+                        <strong>Vertex</strong>
+                        <small>Laptops</small>
+                    </span>
+                </a>
+                <p>High-performance laptops delivered with expert advice and reliable support.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Products</h3>
+                <ul>
+                    <li>Gaming Laptops</li>
+                    <li>Ultrabooks</li>
+                    <li>Workstations</li>
+                    <li>Business Notebooks</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>rahulchougule.com</li>
+                    <li>rahulchougule407@gmail.com</li>
+                    <li>+91 9322513396</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vertex Laptops. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

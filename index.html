@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Vertex Laptops - Premium Laptop Store, Deals, Gallery, Reviews, Auth, Checkout, & Admin.">
+    <title>Vertex Laptops | Premium Laptop Store & Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="firebase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="#home" class="brand" aria-label="Vertex Laptops home">
+                <span class="brand-mark">V</span>
+                <span>
+                    <strong>Vertex</strong>
+                    <small>Laptops</small>
+                </span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-hash-link active">Home</a>
+                <a href="#about" class="nav-hash-link">About</a>
+                <a href="#catalog" class="nav-hash-link">Catalog</a>
+                <a href="#deals" class="nav-hash-link">Deals</a>
+                <a href="#gallery" class="nav-hash-link">Gallery</a>
+                <a href="#reviews" class="nav-hash-link">Reviews</a>
+                <a href="#contact" class="nav-hash-link">Contact</a>
+                <a class="btn btn-small btn-dark" href="#catalog">Shop Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="spa-app-container">
+        <!-- VIEW 1: HOME (Hero & Benefits) -->
+        <section id="view-home" class="spa-view active">
+            <section class="hero">
+                <div class="hero-overlay"></div>
+                <div class="container hero-content">
+                    <p class="eyebrow">Premium Laptop Store</p>
+                    <h1>Powerful laptops for creators, gamers, and professionals.</h1>
+                    <p>Explore our curated collection of high-performance notebooks, fast shipping, and expert guidance
+                        to help you find the perfect machine.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#catalog">Browse Catalog</a>
+                        <a class="btn btn-outline" href="#deals">View Deals</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container">
+                <div class="section-heading">
+                    <p class="eyebrow">Why Vertex</p>
+                    <h2>Premium laptops, fast delivery, and expert support.</h2>
+                </div>
+                <div class="benefits-grid">
+                    <article class="benefit-card">
+                        <h3>Next-level performance</h3>
+                        <p>High-end processors and graphics for demanding applications.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h3>Fast shipping</h3>
+                        <p>Get your laptop quickly with reliable delivery and tracking.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h3>Expert advice</h3>
+                        <p>Our team helps you choose the best system for your needs.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h3>Flexible payment</h3>
+                        <p>Multiple payment options and financing plans available.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h3>Warranty included</h3>
+                        <p>Trusted coverage and service plans for peace of mind.</p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 2: CATALOG STORE -->
+        <section id="view-catalog" class="spa-view">
+            <section class="section section-alt">
+                <div class="container">
+                    <div id="member-welcome-banner" style="display: none; margin-bottom: 30px;"></div>
+                    <div class="section-heading">
+                        <p class="eyebrow">Laptop Catalog</p>
+                        <h2>Shop the latest notebooks and workstations</h2>
+                    </div>
+                    <div class="category-filters-wrapper">
+                        <button type="button" class="cat-filter-btn active" data-category="All">All Laptops</button>
+                        <button type="button" class="cat-filter-btn" data-category="Gaming">Gaming</button>
+                        <button type="button" class="cat-filter-btn" data-category="Ultrabooks">Ultrabooks</button>
+                        <button type="button" class="cat-filter-btn" data-category="Workstations">Workstations</button>
+                        <button type="button" class="cat-filter-btn" data-category="Business">Business</button>
+                    </div>
+                    <div id="dynamic-catalog-grid" class="services-grid">
+                        <!-- Dynamically populated by auth.js -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 3: SPECIAL DEALS & OFFERS -->
+        <section id="view-deals" class="spa-view">
+            <section class="section section-alt">
+                <div class="container">
+                    <div class="section-heading">
+                        <p class="eyebrow">Exclusive Offers</p>
+                        <h2>Limited Time Deals & Coupons</h2>
+                    </div>
+
+                    <div class="offer-banner" style="margin-bottom: 30px;">
+                        <div>
+                            <p class="eyebrow" style="color: #ffd700;">PROMO CODE: INDIA10</p>
+                            <h2>Save 10% on your first laptop purchase!</h2>
+                            <p style="margin-top: 8px;">Use code <strong>INDIA10</strong> or <strong>VERTEX10</strong>
+                                at checkout for instant savings in Indian Rupees (₹).</p>
+                        </div>
+                        <a href="#catalog" class="btn btn-primary">Shop Deals Now</a>
+                    </div>
+
+                    <div class="benefits-grid">
+                        <article class="benefit-card">
+                            <h3>⚡ Student Discount</h3>
+                            <p>Extra ₹5,000 off on all Ultrabooks for verified students.</p>
+                        </article>
+                        <article class="benefit-card">
+                            <h3>🎮 Gaming Laptop Bundle</h3>
+                            <p>Free gaming mouse and mechanical keyboard with any Titan G7 laptop.</p>
+                        </article>
+                        <article class="benefit-card">
+                            <h3>💼 Corporate Fleet Deals</h3>
+                            <p>Bulk purchasing discounts and 3-year extended warranty for business orders.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 4: PHOTO GALLERY -->
+        <section id="view-gallery" class="spa-view">
+            <section class="section container">
+                <div class="section-heading">
+                    <p class="eyebrow">Visual Showcase</p>
+                    <h2>Premium Laptop Design Gallery</h2>
+                </div>
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex ProBook">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex Titan Gaming">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex Air Slim">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex Studio Pro">
+                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex Convertible">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+                        alt="Vertex Workstation">
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 5: CUSTOMER REVIEWS & TESTIMONIALS -->
+        <section id="view-reviews" class="spa-view">
+            <section class="section section-alt">
+                <div class="container">
+                    <div class="section-heading">
+                        <p class="eyebrow">Customer Feedback</p>
+                        <h2>What Creators and Gamers Say</h2>
+                    </div>
+                    <div class="testimonial-grid">
+                        <article class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                                alt="Priya Sharma">
+                            <h3>Priya Sharma</h3>
+                            <p class="stars">⭐⭐⭐⭐⭐</p>
+                            <p>"The Vertex ProBook X1 is incredible for my UI/UX work! Fast shipping and amazing battery
+                                life."</p>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                                alt="Rohan Verma">
+                            <h3>Rohan Verma</h3>
+                            <p class="stars">⭐⭐⭐⭐⭐</p>
+                            <p>"Got the Titan Gaming G7. RTX graphics performance is mind-blowing. Express checkout was
+                                smooth!"</p>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                                alt="Ananya Patel">
+                            <h3>Ananya Patel</h3>
+                            <p class="stars">⭐⭐⭐⭐⭐</p>
+                            <p>"Vertex Laptops provided fantastic guidance choosing my business ultrabook. Highly
+                                recommended store!"</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 6: ABOUT US -->
+        <section id="view-about" class="spa-view">
+            <section class="about section container">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                        alt="About Vertex Laptops" style="border-radius: 15px;">
+                </div>
+                <div>
+                    <p class="eyebrow">About Vertex Laptops</p>
+                    <h2>Our Mission & Quality Guarantee</h2>
+                    <p>Vertex Laptops is dedicated to providing high-performance computing solutions tailored for
+                        software developers, digital creators, gamers, and business professionals across India.</p>
+                    <ul class="feature-list">
+                        <li><strong>Curated Selection:</strong> Hand-picked high-spec laptops tested for peak thermal
+                            performance.</li>
+                        <li><strong>Reliable Support:</strong> 24/7 dedicated customer service and technical guidance.
+                        </li>
+                        <li><strong>Transparent Pricing:</strong> All prices listed transparently in Indian Rupees (₹)
+                            with zero hidden fees.</li>
+                    </ul>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 7: CONTACT US -->
+        <section id="view-contact" class="spa-view">
+            <section class="section container">
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <p class="eyebrow">Get in Touch</p>
+                        <h2>We're Here to Help</h2>
+                        <p>Have questions about laptop specifications, warranty, or custom configurations? Contact our
+                            team anytime.</p>
+                        <ul>
+                            <li><strong>🌐 Website:</strong> rahulchougule.com</li>
+                            <li><strong>✉️ Email:</strong> rahulchougule407@gmail.com</li>
+                            <li><strong>📞 Phone:</strong> +91 9322513396</li>
+                            <li><strong>📍 Address:</strong> Vertex Tech Tower, Suite 400, Mumbai, India</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <form id="contact-form" class="booking-form">
+                            <h3>Send Us a Message</h3>
+                            <label>Your Name <input type="text" id="contact-name" placeholder="John Doe"
+                                    required></label>
+                            <label>Your Email <input type="email" id="contact-email" placeholder="john@example.com"
+                                    required></label>
+                            <label>Message / Inquiry <textarea id="contact-message" rows="4"
+                                    placeholder="How can we help you?" required></textarea></label>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Send
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- VIEW 8: AUTHENTICATION (Login & Signup) -->
+        <section id="view-auth" class="spa-view">
+            <div class="auth-wrapper" id="auth-page-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 id="auth-form-title">Welcome Back</h1>
+                        <p id="auth-form-subtitle">Sign in to access your Vertex account</p>
+                    </div>
+                    <div class="auth-tabs">
+                        <button type="button" class="auth-tab-btn active" data-tab="login">Sign In</button>
+                        <button type="button" class="auth-tab-btn" data-tab="signup">Create Account</button>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <div class="input-container">
+                                <input type="email" id="login-email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-container">
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle-btn"
+                                    data-target="login-password">🔒</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Sign
+                            In</button>
+                        <div class="demo-login-box">
+                            <button type="button" id="admin-login-btn" class="demo-btn"
+                                style="background: #1d1d1b; color: #fff;">👑 Quick Admin Login</button>
+                        </div>
+                    </form>
+                    <form id="signup-form" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <div class="input-container">
+                                <input type="text" id="signup-name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <div class="input-container">
+                                <input type="email" id="signup-email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="input-container">
+                                <input type="password" id="signup-password" placeholder="At least 6 characters"
+                                    required>
+                                <button type="button" class="password-toggle-btn"
+                                    data-target="signup-password">🔒</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="input-container">
+                                <input type="password" id="signup-confirm-password" placeholder="Repeat your password"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="form-extra">
+                            <label class="remember-label">
+                                <input type="checkbox" id="signup-terms" required> I agree to Terms & Conditions
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create
+                            Account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 9: EXPRESS CHECKOUT -->
+        <section id="view-checkout" class="spa-view">
+            <div class="section container" id="checkout-page-container">
+                <div id="checkout-success-view" class="checkout-success-card" style="display: none;">
+                    <div class="success-icon-circle">✓</div>
+                    <h2>Order Placed Successfully!</h2>
+                    <p class="success-subtitle">Thank you for your purchase from Vertex Laptops.</p>
+                    <div class="order-receipt-box">
+                        <div class="receipt-row"><span>Order Number:</span><strong
+                                id="receipt-order-id">#ORD-9999</strong></div>
+                        <div class="receipt-row"><span>Item Purchased:</span><strong id="receipt-product-name">Laptop
+                                Model</strong></div>
+                        <div class="receipt-row"><span>Total Amount Paid:</span><strong
+                                id="receipt-total-price">₹0</strong></div>
+                        <div class="receipt-row"><span>Shipping Address:</span><span id="receipt-address">123 Street
+                                Address</span></div>
+                    </div>
+                    <div class="receipt-actions">
+                        <a href="#profile" class="btn btn-primary">👤 View Order in My Dashboard</a>
+                        <a href="#catalog" class="btn btn-outline" style="color: #1d1d1b; border-color: #1d1d1b;">💻
+                            Continue Shopping</a>
+                    </div>
+                </div>
+                <div id="checkout-main-view">
+                    <div class="section-heading">
+                        <p class="eyebrow">Secure Checkout</p>
+                        <h2>Complete Your Purchase</h2>
+                    </div>
+                    <div class="checkout-layout">
+                        <div class="checkout-form-column">
+                            <form id="checkout-order-form" class="auth-form">
+                                <div class="checkout-card">
+                                    <h3>1. Customer Information</h3>
+                                    <div class="form-group" style="margin-top: 15px;">
+                                        <label for="chk-name">Full Name</label>
+                                        <div class="input-container"><input type="text" id="chk-name" required></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="chk-email">Email Address</label>
+                                        <div class="input-container"><input type="email" id="chk-email" required></div>
+                                    </div>
+                                </div>
+                                <div class="checkout-card">
+                                    <h3>2. Shipping Address</h3>
+                                    <div class="form-group" style="margin-top: 15px;">
+                                        <label for="chk-address">Street Address</label>
+                                        <div class="input-container"><input type="text" id="chk-address"
+                                                placeholder="123 Tech Park Blvd" required></div>
+                                    </div>
+                                    <div class="checkout-two-cols">
+                                        <div class="form-group"><label for="chk-city">City</label>
+                                            <div class="input-container"><input type="text" id="chk-city" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label for="chk-zip">Zip Code</label>
+                                            <div class="input-container"><input type="text" id="chk-zip" required></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="checkout-card">
+                                    <h3>3. Payment Method</h3>
+                                    <div class="payment-methods-grid" style="margin-top: 15px;">
+                                        <label class="payment-method-card active"><input type="radio" name="payment"
+                                                value="card" checked><span class="pay-icon">💳</span><span>Card /
+                                                UPI</span></label>
+                                        <label class="payment-method-card"><input type="radio" name="payment"
+                                                value="netbanking"><span
+                                                class="pay-icon">🏦</span><span>Netbanking</span></label>
+                                        <label class="payment-method-card"><input type="radio" name="payment"
+                                                value="cod"><span class="pay-icon">💵</span><span>Cash on
+                                                Delivery</span></label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">🔒 Place
+                                    Order Now</button>
+                            </form>
+                        </div>
+                        <div class="checkout-summary-column">
+                            <div class="checkout-card summary-sticky-card">
+                                <h3>Order Summary</h3>
+                                <div id="checkout-product-details" class="checkout-prod-preview">
+                                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80"
+                                        alt="Laptop" id="chk-prod-img" class="summary-prod-img">
+                                    <div>
+                                        <h4 id="chk-prod-name">Vertex ProBook X1</h4><span class="category-tag"
+                                            id="chk-prod-cat">Ultrabooks</span>
+                                        <p id="chk-prod-specs" class="summary-specs">Intel i7 13th Gen, 16GB RAM, 512GB
+                                            SSD</p>
+                                    </div>
+                                </div>
+                                <div class="promo-code-box">
+                                    <label>Have a Promo Code?</label>
+                                    <div style="display: flex; gap: 8px; margin-top: 6px;">
+                                        <input type="text" id="chk-promo-input" placeholder="e.g. INDIA10">
+                                        <button type="button" id="chk-apply-promo-btn"
+                                            class="btn btn-small btn-dark">Apply</button>
+                                    </div>
+                                    <small id="promo-msg"
+                                        style="display: block; margin-top: 4px; font-weight: 600;"></small>
+                                </div>
+                                <div class="price-breakdown-box">
+                                    <div class="price-row"><span>Subtotal</span><span
+                                            id="chk-subtotal-price">₹89,990</span></div>
+                                    <div class="price-row"><span>Discount</span><span id="chk-discount-price"
+                                            style="color: #27ae60;">-₹0</span></div>
+                                    <div class="price-row"><span>Express Shipping</span><span
+                                            style="color: #27ae60;">FREE</span></div>
+                                    <hr class="dropdown-divider">
+                                    <div class="price-row total-row"><strong>Total Price</strong><strong
+                                            id="chk-final-price"
+                                            style="font-size: 22px; color: #1d1d1b;">₹89,990</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 10: USER PROFILE DASHBOARD -->
+        <section id="view-profile" class="spa-view">
+            <div class="section container" id="profile-page-container">
+                <div class="section-heading">
+                    <p class="eyebrow">User Dashboard</p>
+                    <h2>My Account Overview</h2>
+                </div>
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large" id="profile-avatar-badge">U</div>
+                        <h2 id="profile-user-name">User Name</h2>
+                        <p id="profile-user-email">user@example.com</p>
+                        <span class="btn btn-small btn-dark" id="profile-user-joined"
+                            style="pointer-events: none; margin-bottom: 20px;">Member</span>
+                        <div style="margin-top: 20px;">
+                            <button type="button" class="btn btn-outline" id="profile-logout-btn"
+                                style="width: 100%; border-color: #d9534f; color: #d9534f;">🚪 Sign Out</button>
+                        </div>
+                    </div>
+                    <div class="profile-details-card">
+                        <h3>Account Details & Settings</h3>
+                        <form id="profile-edit-form" class="auth-form" style="margin-bottom: 30px;">
+                            <div class="form-group"><label for="edit-name">Full Name</label>
+                                <div class="input-container"><input type="text" id="edit-name" required></div>
+                            </div>
+                            <div class="form-group"><label for="edit-email">Email Address</label>
+                                <div class="input-container"><input type="email" id="edit-email" disabled
+                                        style="background-color: #f5f5f5;"></div>
+                            </div>
+                            <div class="form-group"><label for="edit-password">New Password</label>
+                                <div class="input-container"><input type="password" id="edit-password"
+                                        placeholder="Enter new password"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Save
+                                Changes</button>
+                        </form>
+                        <h3 style="margin-top: 35px;">My Purchase History & Orders</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Laptop Model</th>
+                                        <th>Price (₹)</th>
+                                        <th>Order Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="profile-orders-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 11: ADMINISTRATOR DASHBOARD -->
+        <section id="view-admin" class="spa-view">
+            <div class="section container" id="admin-page-container">
+                <div class="admin-header-banner">
+                    <div>
+                        <span class="eyebrow" style="color: #888;">Administrator Control Panel</span>
+                        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 38px; margin-top: 4px;">System
+                            Management</h1>
+                    </div>
+                    <a href="#profile" class="btn btn-small btn-dark">👤 My Account Profile</a>
+                </div>
+                <div class="admin-kpi-grid">
+                    <div class="kpi-card"><span class="kpi-icon">👥</span>
+                        <div><span class="kpi-title">Registered Users</span><strong class="kpi-value"
+                                id="kpi-total-users">0</strong></div>
+                    </div>
+                    <div class="kpi-card"><span class="kpi-icon">📦</span>
+                        <div><span class="kpi-title">Booked Orders</span><strong class="kpi-value"
+                                id="kpi-total-orders">0</strong></div>
+                    </div>
+                    <div class="kpi-card"><span class="kpi-icon">💻</span>
+                        <div><span class="kpi-title">Catalog Products</span><strong class="kpi-value"
+                                id="kpi-total-products">0</strong></div>
+                    </div>
+                    <div class="kpi-card"><span class="kpi-icon">👑</span>
+                        <div><span class="kpi-title">Admin Accounts</span><strong class="kpi-value"
+                                id="kpi-total-admins">0</strong></div>
+                    </div>
+                </div>
+                <div class="admin-tabs-nav">
+                    <button type="button" class="admin-tab-btn active" data-admintab="users">👥 User Accounts</button>
+                    <button type="button" class="admin-tab-btn" data-admintab="orders">📦 Booked Orders</button>
+                    <button type="button" class="admin-tab-btn" data-admintab="products">💻 Product Catalog</button>
+                    <button type="button" class="admin-tab-btn" data-admintab="add-product">➕ Add New Product</button>
+                    <button type="button" class="admin-tab-btn" data-admintab="add-user">➕ Create User</button>
+                </div>
+                <section id="admin-tab-orders" class="admin-tab-content" style="display: none;">
+                    <div class="admin-table-card">
+                        <div class="admin-card-header">
+                            <h3>Customer Booked Orders</h3>
+                            <p>View all customer laptop purchases, shipping addresses, payment details, and update order statuses.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer Details</th>
+                                        <th>Laptop Model</th>
+                                        <th>Amount Paid (₹)</th>
+                                        <th>Shipping Address</th>
+                                        <th>Order Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-tbody">
+                                    <!-- Dynamic Order Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="admin-tab-users" class="admin-tab-content" style="display: block;">
+                    <div class="admin-table-card">
+                        <div class="admin-card-header">
+                            <h3>User Accounts Database</h3>
+                            <p>Manage registered user credentials & roles.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="admin-tab-products" class="admin-tab-content" style="display: none;">
+                    <div class="admin-table-card">
+                        <div class="admin-card-header">
+                            <h3>Product Inventory Catalog</h3>
+                            <p>Manage store laptops & pricing.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product Details</th>
+                                        <th>Category</th>
+                                        <th>Price (₹)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-products-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="admin-tab-add-product" class="admin-tab-content" style="display: none;">
+                    <div class="admin-form-card">
+                        <h3>Add New Laptop to Store Catalog</h3>
+                        <form id="admin-add-product-form" class="auth-form" style="margin-top: 20px;">
+                            <div class="form-group"><label for="prod-name">Laptop Name & Model</label>
+                                <div class="input-container"><input type="text" id="prod-name" required></div>
+                            </div>
+                            <div class="form-group"><label for="prod-category">Category</label><select
+                                    id="prod-category"
+                                    style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font: inherit;">
+                                    <option value="Gaming">Gaming</option>
+                                    <option value="Ultrabooks">Ultrabooks</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Workstations">Workstations</option>
+                                </select></div>
+                            <div class="form-group"><label for="prod-price">Price (₹)</label>
+                                <div class="input-container"><input type="text" id="prod-price"
+                                        placeholder="e.g. ₹89,990" required></div>
+                            </div>
+                            <div class="form-group"><label for="prod-specs">Key Specifications</label>
+                                <div class="input-container"><input type="text" id="prod-specs" required></div>
+                            </div>
+                            <div class="form-group"><label for="prod-image">Image URL</label>
+                                <div class="input-container"><input type="url" id="prod-image"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Add Product to
+                                Catalog</button>
+                        </form>
+                    </div>
+                </section>
+                <section id="admin-tab-add-user" class="admin-tab-content" style="display: none;">
+                    <div class="admin-form-card">
+                        <h3>Create New System User</h3>
+                        <form id="admin-add-user-form" class="auth-form" style="margin-top: 20px;">
+                            <div class="form-group"><label for="new-usr-name">Full Name</label>
+                                <div class="input-container"><input type="text" id="new-usr-name" required></div>
+                            </div>
+                            <div class="form-group"><label for="new-usr-email">Email Address</label>
+                                <div class="input-container"><input type="email" id="new-usr-email" required></div>
+                            </div>
+                            <div class="form-group"><label for="new-usr-password">Password</label>
+                                <div class="input-container"><input type="password" id="new-usr-password" required>
+                                </div>
+                            </div>
+                            <div class="form-group"><label for="new-usr-role">System Role</label><select
+                                    id="new-usr-role"
+                                    style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font: inherit;">
+                                    <option value="user">Standard User</option>
+                                    <option value="admin">System Administrator</option>
+                                </select></div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Create User
+                                Account</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#home" class="brand footer-brand">
+                    <span class="brand-mark">V</span>
+                    <span><strong>Vertex</strong><small>Laptops</small></span>
+                </a>
+                <p>High-performance laptops delivered with expert advice and reliable support.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#catalog">Catalog</a></li>
+                    <li><a href="#deals">Deals</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Products</h3>
+                <ul>
+                    <li>Gaming Laptops</li>
+                    <li>Ultrabooks</li>
+                    <li>Workstations</li>
+                    <li>Business Notebooks</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul>
+                    <li>rahulchougule.com</li>
+                    <li>rahulchougule407@gmail.com</li>
+                    <li>+91 9322513396</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Vertex Laptops. Complete Single URL Application.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
