@@ -1,0 +1,5 @@
+scripts/
+.env.example
+README.md
+README.txt
+package.json

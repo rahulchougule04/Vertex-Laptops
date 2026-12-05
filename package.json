@@ -2,11 +2,11 @@
   "name": "vertex-laptops",
   "version": "1.0.0",
   "description": "Vertex Laptops - Premium Store with Dynamic LocalStorage Auth and Admin Dashboard",
-  "main": "server.js",
+  "main": "scripts/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "serve": "node server.js"
+    "start": "node scripts/server.js",
+    "dev": "node scripts/server.js",
+    "serve": "node scripts/server.js"
   },
   "keywords": [
     "laptops",
